@@ -1,0 +1,37 @@
+@model Page
+@{ ViewData["Title"] = Model.Id > 0 ? "Sayfa Düzenle" : "Yeni Sayfa"; }
+
+<h4 class="text-white mb-4">@ViewData["Title"]</h4>
+
+<div class="kk-panel" style="max-width:860px">
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3">
+            <div class="col-md-7">
+                <label class="form-label">Başlık</label>
+                <input asp-for="Title" class="form-control" required maxlength="200" />
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Slug (URL)</label>
+                <input asp-for="Slug" class="form-control" required maxlength="200" pattern="[a-z0-9-]+" />
+            </div>
+            <div class="col-12">
+                <label class="form-label">Meta Açıklama (SEO)</label>
+                <input asp-for="MetaDescription" class="form-control" maxlength="300" />
+            </div>
+            <div class="col-12">
+                <label class="form-label">İçerik (HTML)</label>
+                <textarea asp-for="Content" rows="14" class="form-control font-monospace" required></textarea>
+            </div>
+            <div class="col-12 form-check ms-2">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label">Aktif</label>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a href="/Admin/Pages" class="btn btn-outline-light">Vazgeç</a>
+        </div>
+    </form>
+</div>

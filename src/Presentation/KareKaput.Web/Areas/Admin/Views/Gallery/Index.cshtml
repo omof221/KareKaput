@@ -1,0 +1,50 @@
+@model List<GalleryImage>
+@{ ViewData["Title"] = "Galeri"; }
+
+<h4 class="text-white mb-4">Galeri</h4>
+
+<div class="kk-panel mb-4">
+    <h6 class="mb-3">Yeni Görsel Yükle</h6>
+    <form method="post" asp-action="Upload" enctype="multipart/form-data" class="row g-3 align-items-end">
+        @Html.AntiForgeryToken()
+        <div class="col-md-4">
+            <label class="form-label small">Başlık</label>
+            <input name="title" class="form-control" maxlength="200" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Kategori</label>
+            <input name="category" class="form-control" placeholder="public / admin" maxlength="50" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Sıra</label>
+            <input name="displayOrder" type="number" value="0" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Dosya (jpg/png/webp)</label>
+            <input name="file" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" required />
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-upload me-1"></i>Yükle</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    @foreach (var g in Model)
+    {
+        <div class="col-6 col-md-3">
+            <div class="kk-panel p-2 text-center">
+                <img src="@g.ImagePath" alt="@g.Title" class="img-fluid rounded mb-2" style="aspect-ratio:16/10;object-fit:cover" loading="lazy" />
+                <div class="small text-truncate">@g.Title</div>
+                <form method="post" asp-action="Delete" asp-route-id="@g.Id" onsubmit="return confirm('Silinsin mi?')">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-sm btn-outline-danger mt-1">Sil</button>
+                </form>
+            </div>
+        </div>
+    }
+    @if (Model.Count == 0)
+    {
+        <p class="text-secondary">Henüz görsel yok.</p>
+    }
+</div>

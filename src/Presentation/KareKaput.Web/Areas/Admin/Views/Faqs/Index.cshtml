@@ -1,0 +1,32 @@
+@model List<Faq>
+@{ ViewData["Title"] = "SSS"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="text-white mb-0">Sık Sorulan Sorular</h4>
+    <a href="/Admin/Faqs/Edit" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Yeni Ekle</a>
+</div>
+
+<div class="kk-panel">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Sıra</th><th>Soru</th><th>Aktif</th><th class="text-end"></th></tr></thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.DisplayOrder</td>
+                        <td>@f.Question</td>
+                        <td>@(f.IsActive ? "✔" : "—")</td>
+                        <td class="text-end">
+                            <a href="/Admin/Faqs/Edit/@f.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <form method="post" asp-action="Delete" asp-route-id="@f.Id" class="d-inline" onsubmit="return confirm('Silinsin mi?')">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

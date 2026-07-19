@@ -1,0 +1,67 @@
+@model DemoRequestViewModel
+@{
+    ViewData["Title"] = "Demo Talebi & İletişim";
+    ViewData["MetaDescription"] = "KareKaput demo talebi ve fiyat bilgisi için bize ulaşın.";
+}
+
+<section class="kk-page-hero">
+    <div class="container" data-reveal>
+        <span class="kk-eyebrow">İletişim</span>
+        <h1>Demo talep edin</h1>
+        <p>Formu doldurun; en kısa sürede size dönelim. Fiyat bilgisi için iletişime geçin.</p>
+    </div>
+</section>
+
+<section class="kk-section pt-0">
+    <div class="container" style="max-width:680px">
+        <div class="kk-form-card" data-reveal>
+            <form method="post" asp-action="Index" novalidate>
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ServiceName" class="form-label"></label>
+                        <input asp-for="ServiceName" class="form-control" autocomplete="organization" />
+                        <span asp-validation-for="ServiceName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" autocomplete="tel" />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Message" class="form-label"></label>
+                        <textarea asp-for="Message" rows="4" class="form-control"></textarea>
+                        <span asp-validation-for="Message" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="kk-honeypot" aria-hidden="true">
+                    <label>Web siteniz</label>
+                    <input asp-for="Website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-check mt-3">
+                    <input asp-for="KvkkApproved" class="form-check-input" />
+                    <label asp-for="KvkkApproved" class="form-check-label small">
+                        <a href="/kvkk" target="_blank" class="text-info">KVKK aydınlatma metnini</a> okudum, kişisel verilerimin işlenmesini onaylıyorum.
+                    </label>
+                    <div><span asp-validation-for="KvkkApproved" class="text-danger small"></span></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Demo Talep Et</button>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Teknoloji & Güvenlik";
+    ViewData["MetaDescription"] = "KareKaput; Clean Architecture, .NET, SQL Server ve kurumsal güvenlik standartlarıyla geliştirildi.";
+}
+
+<section class="kk-page-hero">
+    <div class="container" data-reveal>
+        <span class="kk-eyebrow">Teknoloji</span>
+        <h1>Kurumsal altyapı, kanıtlanmış mimari</h1>
+        <p>Clean Architecture, modern .NET yığını ve güvenlik öncelikli tasarım.</p>
+    </div>
+</section>
+
+<section class="kk-section pt-0">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6" data-reveal>
+                <div class="kk-card h-100">
+                    <div class="kk-card-icon bg-primary-subtle text-primary"><i class="bi bi-diagram-3"></i></div>
+                    <h5>Clean Architecture — 4 Katman</h5>
+                    <p class="mb-3">Bağımlılıklar daima içe akar; her katman tek sorumluluk taşır.</p>
+                    <ul class="kk-tech-list list-unstyled mb-0">
+                        <li><i class="bi bi-arrow-right-circle"></i><strong class="text-white">Web</strong> — Razor Views, Controllers, Areas</li>
+                        <li><i class="bi bi-arrow-right-circle"></i><strong class="text-white">Application</strong> — servisler, DTO'lar, iş kuralları</li>
+                        <li><i class="bi bi-arrow-right-circle"></i><strong class="text-white">Infrastructure</strong> — EF Core, PDF/Excel, SMS/E-posta, background servisler</li>
+                        <li><i class="bi bi-arrow-right-circle"></i><strong class="text-white">Core</strong> — entity'ler ve domain kuralları</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6" data-reveal>
+                <div class="kk-card h-100">
+                    <div class="kk-card-icon bg-success-subtle text-success"><i class="bi bi-shield-check"></i></div>
+                    <h5>Güvenlik</h5>
+                    <ul class="kk-tech-list list-unstyled mb-0">
+                        <li><i class="bi bi-check-circle-fill"></i>HttpOnly cookie ile güvenli oturum</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Rol bazlı yetkilendirme</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Tüm formlarda AntiForgery koruması</li>
+                        <li><i class="bi bi-check-circle-fill"></i>PBKDF2 parola hash + TLS şifreleme</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Giriş logları ve otomatik log temizliği</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Türkçe karakter güvenli kullanıcı adları</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6" data-reveal>
+                <div class="kk-card h-100">
+                    <div class="kk-card-icon bg-warning-subtle" style="color:#fd7e14"><i class="bi bi-speedometer2"></i></div>
+                    <h5>Performans</h5>
+                    <ul class="kk-tech-list list-unstyled mb-0">
+                        <li><i class="bi bi-check-circle-fill"></i>Bellek içi önbellekleme (5 dk TTL)</li>
+                        <li><i class="bi bi-check-circle-fill"></i>İzlemesiz (AsNoTracking) hızlı sorgular</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Her yerde async/await</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Kilit korumalı background servisler</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Code-first migration ile güvenli şema evrimi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6" data-reveal>
+                <div class="kk-card h-100">
+                    <div class="kk-card-icon" style="background:#6f42c122;color:#6f42c1"><i class="bi bi-stack"></i></div>
+                    <h5>Teknoloji Yığını</h5>
+                    <p class="mb-0">.NET 8 · C# 12 · ASP.NET Core MVC · EF Core 8 · SQL Server · ASP.NET Identity · PdfSharpCore · ClosedXML · QRCoder · Bootstrap 5.3 · Chart.js 4 · Netgsm SMS · SMTP</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@await Component.InvokeAsync("CtaBanner")

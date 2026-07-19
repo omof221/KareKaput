@@ -1,0 +1,42 @@
+@model List<DemoRequestListItemDto>
+@{
+    ViewData["Title"] = "Demo Talepleri";
+    var status = (DemoRequestStatus?)ViewBag.Status;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h4 class="text-white mb-0">Demo Talepleri</h4>
+    <div class="btn-group">
+        <a class="btn btn-sm @(status is null ? "btn-primary" : "btn-outline-primary")" href="/Admin/DemoRequests">Tümü</a>
+        <a class="btn btn-sm @(status == DemoRequestStatus.Yeni ? "btn-primary" : "btn-outline-primary")" href="/Admin/DemoRequests?status=Yeni">Yeni</a>
+        <a class="btn btn-sm @(status == DemoRequestStatus.Yanitlandi ? "btn-primary" : "btn-outline-primary")" href="/Admin/DemoRequests?status=Yanitlandi">Yanıtlandı</a>
+        <a class="btn btn-sm @(status == DemoRequestStatus.Kapatildi ? "btn-primary" : "btn-outline-primary")" href="/Admin/DemoRequests?status=Kapatildi">Kapatıldı</a>
+    </div>
+</div>
+
+<div class="kk-panel">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Ad Soyad</th><th>Servis</th><th>Telefon</th><th>E-posta</th><th>Durum</th><th>Cevap</th><th>Tarih</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td>@r.FullName</td>
+                        <td>@r.ServiceName</td>
+                        <td class="text-nowrap">@r.Phone</td>
+                        <td>@r.Email</td>
+                        <td><span class="kk-badge-status @r.Status.ToString().ToLowerInvariant()">@r.Status</span></td>
+                        <td>@r.ReplyCount</td>
+                        <td class="text-nowrap">@r.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td><a class="btn btn-sm btn-outline-primary" href="/Admin/DemoRequests/Detail/@r.Id">Yönet</a></td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="8" class="text-center text-secondary py-4">Kayıt bulunamadı.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

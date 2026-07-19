@@ -1,0 +1,88 @@
+@model DemoRequestDetailDto
+@{
+    ViewData["Title"] = $"Talep #{Model.Id}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="text-white mb-0">Demo Talebi #@Model.Id</h4>
+    <a href="/Admin/DemoRequests" class="btn btn-sm btn-outline-light"><i class="bi bi-arrow-left me-1"></i>Listeye Dön</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="kk-panel mb-3">
+            <h6 class="mb-3">Talep Bilgileri</h6>
+            <dl class="row mb-0 small">
+                <dt class="col-4 text-secondary">Ad Soyad</dt><dd class="col-8">@Model.FullName</dd>
+                <dt class="col-4 text-secondary">Servis</dt><dd class="col-8">@Model.ServiceName</dd>
+                <dt class="col-4 text-secondary">Telefon</dt><dd class="col-8"><a href="tel:@Model.Phone" class="text-info">@Model.Phone</a></dd>
+                <dt class="col-4 text-secondary">E-posta</dt><dd class="col-8"><a href="mailto:@Model.Email" class="text-info">@Model.Email</a></dd>
+                <dt class="col-4 text-secondary">KVKK</dt><dd class="col-8">@(Model.KvkkApproved ? "Onaylı ✔" : "Onaysız")</dd>
+                <dt class="col-4 text-secondary">Tarih</dt><dd class="col-8">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+                <dt class="col-4 text-secondary">Durum</dt>
+                <dd class="col-8"><span class="kk-badge-status @Model.Status.ToString().ToLowerInvariant()">@Model.Status</span></dd>
+            </dl>
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <hr class="border-secondary" />
+                <p class="small mb-0"><span class="text-secondary">Mesaj:</span><br />@Model.Message</p>
+            }
+        </div>
+
+        <div class="kk-panel">
+            <h6 class="mb-3">Durumu Değiştir</h6>
+            <form method="post" asp-action="UpdateStatus" asp-route-id="@Model.Id" class="d-flex gap-2">
+                @Html.AntiForgeryToken()
+                <select name="status" class="form-select form-select-sm">
+                    @foreach (DemoRequestStatus s in Enum.GetValues<DemoRequestStatus>())
+                    {
+                        <option value="@s" selected="@(s == Model.Status)">@s</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Güncelle</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="kk-panel mb-3">
+            <h6 class="mb-3"><i class="bi bi-envelope me-2"></i>Siteden Mail ile Cevapla</h6>
+            <form method="post" asp-action="Reply" asp-route-id="@Model.Id">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label class="form-label small">Konu</label>
+                    <input name="subject" class="form-control" value="KareKaput Demo Talebiniz Hakkında" required maxlength="200" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small">Mesaj (HTML destekler)</label>
+                    <textarea name="body" rows="8" class="form-control" required placeholder="Merhaba @Model.FullName,&#10;&#10;Demo talebiniz için teşekkürler..."></textarea>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" name="includeBrochure" value="true" id="includeBrochure" checked />
+                    <label class="form-check-label small" for="includeBrochure">
+                        <i class="bi bi-file-earmark-pdf me-1"></i>Tanıtım broşürünü (PDF) maile ekle
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Gönder (@Model.Email)</button>
+            </form>
+        </div>
+
+        <div class="kk-panel">
+            <h6 class="mb-3">Gönderilen Cevaplar (@Model.Replies.Count)</h6>
+            @foreach (var r in Model.Replies)
+            {
+                <div class="kk-reply-item">
+                    <div class="meta d-flex justify-content-between">
+                        <strong class="text-white">@r.Subject</strong>
+                        <span>@r.SentByUserName · @r.SentAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                    <div class="small mt-2">@Html.Raw(r.Body)</div>
+                </div>
+            }
+            @if (Model.Replies.Count == 0)
+            {
+                <p class="text-secondary small mb-0">Henüz cevap gönderilmemiş.</p>
+            }
+        </div>
+    </div>
+</div>

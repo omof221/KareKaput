@@ -1,0 +1,41 @@
+@model List<ContactMessage>
+@{ ViewData["Title"] = "Mesajlar"; }
+
+<h4 class="text-white mb-4">İletişim Mesajları</h4>
+
+<div class="kk-panel">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th></th><th>Ad</th><th>E-posta</th><th>Mesaj</th><th>Tarih</th><th class="text-end"></th></tr></thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr class="@(m.IsRead ? "opacity-75" : "")">
+                        <td>@(m.IsRead ? "" : "🔵")</td>
+                        <td>@m.FullName</td>
+                        <td><a href="mailto:@m.Email" class="text-info">@m.Email</a></td>
+                        <td style="max-width:340px">@m.Message</td>
+                        <td class="text-nowrap">@m.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="text-end text-nowrap">
+                            @if (!m.IsRead)
+                            {
+                                <form method="post" asp-action="MarkRead" asp-route-id="@m.Id" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm btn-outline-primary">Okundu</button>
+                                </form>
+                            }
+                            <form method="post" asp-action="Delete" asp-route-id="@m.Id" class="d-inline" onsubmit="return confirm('Silinsin mi?')">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center text-secondary py-4">Mesaj yok.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

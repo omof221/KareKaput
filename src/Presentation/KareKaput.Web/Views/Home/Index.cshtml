@@ -1,0 +1,187 @@
+@{
+    ViewData["Title"] = "KareKaput — Servisinizin Dijital Kimliği";
+    var services = (List<Service>)ViewBag.Services;
+    var testimonials = (List<Testimonial>)ViewBag.Testimonials;
+}
+
+<!-- ============ HERO ============ -->
+<section class="kk-hero" id="hero">
+    <div class="kk-hero-bg" aria-hidden="true">
+        <div class="kk-orb kk-orb-1" data-parallax="0.3"></div>
+        <div class="kk-orb kk-orb-2" data-parallax="0.5"></div>
+        <div class="kk-grid-overlay"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6 text-center text-lg-start">
+                <span class="kk-badge" data-hero-fade>QR'lı Oto Servis Takip Sistemi</span>
+                <h1 class="kk-hero-title" data-hero-fade>Aracınızın tüm geçmişi, <span class="text-gradient">QR kodunda.</span></h1>
+                <p class="kk-hero-sub" data-hero-fade>Tek bir QR kodla araç, servis, müşteri, finans — modern bir oto servisinin tüm operasyonu tek platformda.</p>
+                <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap" data-hero-fade>
+                    <a href="/iletisim" class="btn btn-primary btn-lg px-4">Demo Talep Et</a>
+                    <a href="/nasil-calisir" class="btn btn-outline-light btn-lg px-4">Nasıl Çalışır?</a>
+                </div>
+                <div class="kk-hero-mini-stats d-flex gap-4 mt-4 justify-content-center justify-content-lg-start" data-hero-fade>
+                    <div><strong>16+</strong><span>modül</span></div>
+                    <div><strong>1</strong><span>QR</span></div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-flex justify-content-center mt-5 mt-lg-0">
+                <div class="kk-phone-scene">
+                    <div class="kk-phone-tilt" id="phoneTilt" data-hero-tilt>
+                        <div class="kk-phone" id="phoneMockup">
+                            <div class="kk-phone-notch"></div>
+                            <img src="~/assets/img/screens/musteri-portali.png" alt="KareKaput müşteri portalı ekranı" loading="eager" fetchpriority="high" />
+                        </div>
+                    </div>
+                    <div class="kk-phone-glow" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kk-hero-marquee" aria-label="Vaat değil, çalışan bir sistem">
+        <div class="kk-marquee-track">
+            @for (var rep = 0; rep < 2; rep++)
+            {
+                <span class="kk-marquee-item"><i class="bi bi-check-circle-fill"></i> Vaat değil, çalışan bir sistem</span>
+                <span class="kk-marquee-sep">•</span>
+                <span class="kk-marquee-item">Oto Motor Teknolojileri'nde canlı kurulum</span>
+                <span class="kk-marquee-sep">•</span>
+                <span class="kk-marquee-item">87 QR'lık havuz</span>
+                <span class="kk-marquee-sep">•</span>
+                <span class="kk-marquee-item">227 ekranlık gerçek sistem</span>
+                <span class="kk-marquee-sep">•</span>
+                <span class="kk-marquee-item">%100 Türkçe</span>
+                <span class="kk-marquee-sep">•</span>
+            }
+        </div>
+    </div>
+    <div class="kk-scroll-hint" aria-hidden="true"><i class="bi bi-mouse"></i><span>Kaydır</span></div>
+</section>
+
+<!-- ============ PROBLEM / ÇÖZÜM / FARK ============ -->
+<section class="kk-section" id="problem">
+    <div class="container">
+        <div class="kk-section-head text-center" data-reveal>
+            <span class="kk-eyebrow">Neden KareKaput?</span>
+            <h2>Dağınık operasyona son</h2>
+        </div>
+        <div class="row g-4 mt-2">
+            <div class="col-md-4" data-reveal>
+                <div class="kk-card h-100">
+                    <div class="kk-card-icon bg-danger-subtle text-danger"><i class="bi bi-journal-x"></i></div>
+                    <h5>Problem — Dağınık operasyon</h5>
+                    <p>Defter, Excel ve farklı yazılımlar arasında bölünmüş servis kayıtları; müşteriyle kopuk iletişim; kaybolan finansal veri.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-reveal>
+                <div class="kk-card h-100">
+                    <div class="kk-card-icon bg-primary-subtle text-primary"><i class="bi bi-collection"></i></div>
+                    <h5>Çözüm — Tek platform</h5>
+                    <p>QR ile araç tanıma, otomatik müşteri bildirimleri, entegre muhasebe ve gerçek zamanlı raporlama — hepsi tek arayüzde.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-reveal>
+                <div class="kk-card h-100">
+                    <div class="kk-card-icon bg-success-subtle text-success"><i class="bi bi-robot"></i></div>
+                    <h5>Fark — Otomasyon öncelikli</h5>
+                    <p>Borç hatırlatma, yağ değişim takibi ve tekrarlayan giderler background servislerle, insan müdahalesi olmadan çalışır.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SAYAÇLAR ============ -->
+<section class="kk-section kk-stats-band" id="stats">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-2" data-reveal><div class="kk-stat"><span class="kk-counter" data-count="16">0</span><sup>+</sup><p>Entegre Modül</p></div></div>
+            <div class="col-6 col-md-2" data-reveal><div class="kk-stat"><span class="kk-counter" data-count="4">0</span><p>Otomatik Servis</p></div></div>
+            <div class="col-6 col-md-2" data-reveal><div class="kk-stat"><span class="kk-counter" data-count="2">0</span><p>Rol Sistemi</p></div></div>
+            <div class="col-6 col-md-2" data-reveal><div class="kk-stat"><span class="kk-counter" data-count="100">0</span><sup>%</sup><p>Türkçe</p></div></div>
+            <div class="col-6 col-md-2" data-reveal><div class="kk-stat"><span class="kk-counter" data-count="0">0</span><p>Uygulama İndirme</p></div></div>
+            <div class="col-6 col-md-2" data-reveal><div class="kk-stat"><span class="kk-counter" data-count="1">0</span><p>QR Kod</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ÖZELLİK VİTRİNİ (pinned showcase) ============ -->
+<section class="kk-showcase" id="showcase">
+    <div class="container">
+        <div class="kk-section-head text-center" data-reveal>
+            <span class="kk-eyebrow">Özellikler</span>
+            <h2>Tek platform, @(services.Count) ana modül</h2>
+        </div>
+    </div>
+    <div class="kk-showcase-track" id="showcaseTrack">
+        <div class="container">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-5">
+                    <div class="kk-showcase-items">
+                        @for (var i = 0; i < services.Count; i++)
+                        {
+                            var s = services[i];
+                            <div class="kk-showcase-item @(i == 0 ? "is-active" : "")" data-showcase-index="@i" data-image="@(string.IsNullOrEmpty(s.ImagePath) ? DefaultScreen(i) : s.ImagePath)">
+                                <span class="kk-showcase-num" style="color:@s.ColorHex">@((i + 1).ToString("00")) / @services.Count.ToString("00")</span>
+                                <h4><i class="bi @s.Icon me-2" style="color:@s.ColorHex"></i>@s.Title</h4>
+                                <p>@s.ShortDescription</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-7 d-none d-lg-block">
+                    <div class="kk-showcase-scene d-flex justify-content-center">
+                        <div class="kk-phone kk-phone--showcase" id="showcaseScreen">
+                            <div class="kk-phone-notch"></div>
+                            <img id="showcaseImage" src="~/assets/img/screens/qr-havuzu.png" alt="KareKaput modül ekranı" loading="lazy" />
+                        </div>
+                        <div class="kk-showcase-glow" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container text-center mt-4" data-reveal>
+        <a href="/ozellikler" class="btn btn-outline-light px-4">Tüm Özellikleri İncele <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+</section>
+
+@functions {
+    static string DefaultScreen(int i) => i switch
+    {
+        0 => "/assets/img/screens/qr-havuzu.png",
+        1 => "/assets/img/screens/servis-kaydi.png",
+        2 => "/assets/img/screens/raporlar.png",
+        3 => "/assets/img/screens/muhasebe.png",
+        4 => "/assets/img/screens/musteri-portali.png",
+        _ => "/assets/img/screens/admin-dashboard.png"
+    };
+}
+
+<!-- ============ VİDEO + REFERANS ============ -->
+<section class="kk-section" id="referans">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5 text-center" data-reveal>
+                <div class="kk-video-frame mx-auto">
+                    <video src="~/assets/video/rakamlarla.mp4" preload="none" muted loop playsinline data-autoplay-video></video>
+                </div>
+            </div>
+            <div class="col-lg-7" data-reveal>
+                <span class="kk-eyebrow">Referans</span>
+                <h2 class="mb-4">Vaat değil, çalışan bir sistem</h2>
+                @foreach (var t in testimonials)
+                {
+                    <blockquote class="kk-quote">
+                        <p>"@t.Content"</p>
+                        <footer><strong>@t.Name</strong>@(string.IsNullOrEmpty(t.CompanyName) ? "" : $" — {t.CompanyName}")</footer>
+                    </blockquote>
+                }
+                <p class="text-slate">Oto Motor Teknolojileri tüm operasyonunu — QR havuzu, servis kayıtları, muhasebesi ve müşteri portalıyla — KareKaput üzerinde yönetiyor.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@await Component.InvokeAsync("CtaBanner")

@@ -1,0 +1,33 @@
+@model List<Service>
+@{ ViewData["Title"] = "Özellik Kartları"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="text-white mb-0">Özellik Kartları</h4>
+    <a href="/Admin/Services/Edit" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Yeni Ekle</a>
+</div>
+
+<div class="kk-panel">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Sıra</th><th>Başlık</th><th>Renk</th><th>Aktif</th><th class="text-end"></th></tr></thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.DisplayOrder</td>
+                        <td><i class="bi @s.Icon me-2" style="color:@s.ColorHex"></i>@s.Title</td>
+                        <td><span class="badge" style="background:@s.ColorHex">@s.ColorHex</span></td>
+                        <td>@(s.IsActive ? "✔" : "—")</td>
+                        <td class="text-end">
+                            <a href="/Admin/Services/Edit/@s.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <form method="post" asp-action="Delete" asp-route-id="@s.Id" class="d-inline" onsubmit="return confirm('Silinsin mi?')">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

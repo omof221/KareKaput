@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | KareKaput Yönetim</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="~/assets/img/brand/logo.jpeg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="kk-admin">
+    <aside class="kk-sidebar" id="kkSidebar">
+        <a class="kk-sidebar-brand" href="/Admin/Dashboard">
+            <img src="~/assets/img/brand/logo.jpeg" alt="" width="36" height="36" class="rounded-3" />
+            <span>Kare<strong>Kaput</strong></span>
+        </a>
+        <nav class="kk-sidebar-nav">
+            <span class="kk-sidebar-label">Genel</span>
+            <a href="/Admin/Dashboard" class="@Active("Dashboard")"><i class="bi bi-grid-1x2"></i> Panel</a>
+            <a href="/Admin/DemoRequests" class="@Active("DemoRequests")"><i class="bi bi-inbox"></i> Demo Talepleri</a>
+            <a href="/Admin/Messages" class="@Active("Messages")"><i class="bi bi-chat-left-text"></i> Mesajlar</a>
+            <span class="kk-sidebar-label">İçerik</span>
+            <a href="/Admin/Services" class="@Active("Services")"><i class="bi bi-boxes"></i> Özellik Kartları</a>
+            <a href="/Admin/Faqs" class="@Active("Faqs")"><i class="bi bi-question-circle"></i> SSS</a>
+            <a href="/Admin/Testimonials" class="@Active("Testimonials")"><i class="bi bi-star"></i> Yorumlar</a>
+            <a href="/Admin/Gallery" class="@Active("Gallery")"><i class="bi bi-images"></i> Galeri</a>
+            <a href="/Admin/Pages" class="@Active("Pages")"><i class="bi bi-file-earmark-text"></i> Sayfalar</a>
+            <span class="kk-sidebar-label">Sistem</span>
+            <a href="/Admin/Settings" class="@Active("Settings")"><i class="bi bi-gear"></i> Site Ayarları</a>
+            <a href="/" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Siteyi Görüntüle</a>
+        </nav>
+        <form method="post" action="/cikis" class="kk-sidebar-footer">
+            @Html.AntiForgeryToken()
+            <div class="small text-truncate mb-2 opacity-75"><i class="bi bi-person-circle me-1"></i>@User.Identity?.Name</div>
+            <button type="submit" class="btn btn-sm btn-outline-light w-100"><i class="bi bi-box-arrow-right me-1"></i>Çıkış</button>
+        </form>
+    </aside>
+
+    <div class="kk-admin-main">
+        <header class="kk-admin-topbar d-lg-none">
+            <button class="btn btn-sm btn-outline-light" onclick="document.getElementById('kkSidebar').classList.toggle('is-open')"><i class="bi bi-list"></i></button>
+            <span class="text-white">@ViewData["Title"]</span>
+        </header>
+        <main class="kk-admin-content">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert alert-success alert-dismissible fade show">@success<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">@error<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+@functions {
+    string Active(string controller) =>
+        string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), controller, StringComparison.OrdinalIgnoreCase) ? "is-active" : "";
+}

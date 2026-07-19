@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Nasıl Çalışır";
+    ViewData["MetaDescription"] = "KareKaput 4 adımda çalışır: QR üret, araca yapıştır, servisi kaydet, müşteri okutup görsün.";
+    var steps = new[]
+    {
+        ("Araca özel QR üretilir", "Aracınız servise geldiğinde sistemde kayıt oluşturulur ve size özel bir QR kod atanır.", "bi-qr-code"),
+        ("Tüm işlemler kaydedilir", "Servis kaydı, yağ değişimi, kullanılan parçalar ve ücret bilgisi dijital olarak arşivlenir.", "bi-clipboard-check"),
+        ("Kodu okut, geçmişi gör", "Araçtaki QR kodu telefonunuzla okutun — tüm servis geçmişi anında görüntülenir.", "bi-phone"),
+        ("SMS ile bilgilendirme", "Servis tamamlandığında müşteri sayfasına yönlendiren SMS bildirimi alırsınız.", "bi-chat-dots")
+    };
+}
+
+<section class="kk-page-hero">
+    <div class="container" data-reveal>
+        <span class="kk-eyebrow">Nasıl Çalışır</span>
+        <h1>4 adımda dijital servis</h1>
+        <p>QR üret → araca yapıştır → servisi kaydet → müşteri okutup görsün. Bu kadar basit.</p>
+    </div>
+</section>
+
+<section class="kk-section pt-0">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                @for (var i = 0; i < steps.Length; i++)
+                {
+                    <div class="kk-step mb-5" data-reveal>
+                        <div class="kk-step-num">@(i + 1)</div>
+                        <div>
+                            <h4 class="text-white"><i class="bi @steps[i].Item3 me-2 text-primary"></i>@steps[i].Item1</h4>
+                            <p class="text-slate mb-0">@steps[i].Item2</p>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-6 text-center" data-reveal>
+                <div class="kk-video-frame mx-auto">
+                    <video src="~/assets/video/demo-turu.mp4" preload="none" muted loop playsinline data-autoplay-video></video>
+                </div>
+                <p class="text-slate small mt-3">Gerçekten çalışıyor — 30 saniyelik demo turu</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@await Component.InvokeAsync("CtaBanner")

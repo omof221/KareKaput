@@ -1,0 +1,32 @@
+@model List<Page>
+@{ ViewData["Title"] = "Sayfalar"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="text-white mb-0">Dinamik Sayfalar</h4>
+    <a href="/Admin/Pages/Edit" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Yeni Sayfa</a>
+</div>
+
+<div class="kk-panel">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Başlık</th><th>Slug</th><th>Aktif</th><th class="text-end"></th></tr></thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.Title</td>
+                        <td><code>/sayfa/@p.Slug</code></td>
+                        <td>@(p.IsActive ? "✔" : "—")</td>
+                        <td class="text-end">
+                            <a href="/Admin/Pages/Edit/@p.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <form method="post" asp-action="Delete" asp-route-id="@p.Id" class="d-inline" onsubmit="return confirm('Silinsin mi?')">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] is null ? "KareKaput — Servisinizin Dijital Kimliği" : $"{ViewData["Title"]} | KareKaput")</title>
+    <meta name="description" content="@(ViewData["MetaDescription"] ?? "KareKaput — QR kodlu oto servis takip sistemi. Araç geçmişi, servis kaydı, otomatik SMS hatırlatma ve entegre muhasebe tek platformda.")" />
+    <meta property="og:title" content="@(ViewData["Title"] ?? "KareKaput — Servisinizin Dijital Kimliği")" />
+    <meta property="og:description" content="@(ViewData["MetaDescription"] ?? "QR kodlu oto servis takip ve yönetim sistemi.")" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="~/assets/img/brand/logo.jpeg" />
+    <link rel="icon" href="~/assets/img/brand/logo.jpeg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="kk-body">
+    @await Component.InvokeAsync("Navbar")
+
+    <main id="main">
+        @RenderBody()
+    </main>
+
+    @await Component.InvokeAsync("Footer")
+
+    <script src="~/lib/gsap/gsap.min.js" defer></script>
+    <script src="~/lib/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="~/lib/lenis/lenis.min.js" defer></script>
+    <script src="~/js/custom.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

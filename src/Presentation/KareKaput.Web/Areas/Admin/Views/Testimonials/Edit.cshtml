@@ -1,0 +1,43 @@
+@model Testimonial
+@{ ViewData["Title"] = Model.Id > 0 ? "Yorum Düzenle" : "Yeni Yorum"; }
+
+<h4 class="text-white mb-4">@ViewData["Title"]</h4>
+
+<div class="kk-panel" style="max-width:760px">
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">İsim</label>
+                <input asp-for="Name" class="form-control" required maxlength="100" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Firma / Konum</label>
+                <input asp-for="CompanyName" class="form-control" maxlength="150" />
+            </div>
+            <div class="col-12">
+                <label class="form-label">Yorum</label>
+                <textarea asp-for="Content" rows="4" class="form-control" required maxlength="1000"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Puan (1-5)</label>
+                <input asp-for="Rating" type="number" min="1" max="5" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Sıra</label>
+                <input asp-for="DisplayOrder" type="number" class="form-control" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">Aktif</label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a href="/Admin/Testimonials" class="btn btn-outline-light">Vazgeç</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,55 @@
+@model List<Service>
+@{
+    ViewData["Title"] = "Özellikler";
+    ViewData["MetaDescription"] = "KareKaput'un 16+ entegre modülü: QR araç takibi, servis operasyonu, bildirimler, muhasebe, müşteri portalı ve yönetim.";
+}
+
+<section class="kk-page-hero">
+    <div class="container" data-reveal>
+        <span class="kk-eyebrow">Özellikler</span>
+        <h1>16+ modül, 6 ana kategori</h1>
+        <p>Modern bir oto servisin tüm operasyonel ihtiyacı — araç takibinden bordroya — tek platformda.</p>
+    </div>
+</section>
+
+@for (var i = 0; i < Model.Count; i++)
+{
+    var s = Model[i];
+    var reverse = i % 2 == 1;
+    <section class="kk-section @(i % 2 == 1 ? "kk-stats-band" : "")">
+        <div class="container">
+            <div class="row g-5 align-items-center @(reverse ? "flex-lg-row-reverse" : "")">
+                <div class="col-lg-6" data-reveal>
+                    <span class="kk-showcase-num" style="color:@s.ColorHex">@((i + 1).ToString("00"))</span>
+                    <h2 class="text-white mt-2 mb-3"><i class="bi @s.Icon me-2" style="color:@s.ColorHex"></i>@s.Title</h2>
+                    <p class="text-slate fs-5">@s.ShortDescription</p>
+                </div>
+                <div class="col-lg-6 d-flex justify-content-center" data-reveal>
+                    <div class="kk-phone-scene">
+                        <div class="kk-phone kk-phone--feature">
+                            <div class="kk-phone-notch"></div>
+                            <div class="kk-phone-screen">
+                                <img src="@(string.IsNullOrEmpty(s.ImagePath) ? FeatureScreen(i) : s.ImagePath)" alt="@s.Title ekran görüntüsü" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="kk-phone-glow" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@functions {
+    static string FeatureScreen(int i) => i switch
+    {
+        0 => "/assets/img/screens/qr-havuzu.png",
+        1 => "/assets/img/screens/servis-kaydi.png",
+        2 => "/assets/img/screens/raporlar.png",
+        3 => "/assets/img/screens/muhasebe.png",
+        4 => "/assets/img/screens/musteri-portali.png",
+        _ => "/assets/img/screens/admin-dashboard.png"
+    };
+}
+
+@await Component.InvokeAsync("CtaBanner")

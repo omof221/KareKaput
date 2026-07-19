@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Kimin İçin";
+    ViewData["MetaDescription"] = "KareKaput; işletme sahibi, yönetici, usta ve araç sahibi için ayrı ayrı değer üretir.";
+    var personas = new[]
+    {
+        ("İşletme Sahibi", "bi-briefcase", "#0d6efd", new[] { "Tüm operasyonu tek ekrandan görür", "Aylık kar-zarar PDF/Excel'ini muhasebecisine gönderir", "Borç hatırlatmayı sistem yapar, kendisi aramaz" }),
+        ("Yönetici / Operasyon Md.", "bi-person-gear", "#6f42c1", new[] { "Bordro, gider, gelir kayıtlarını yönetir", "Çırak rolüne kısıtlı yetki verir", "Kim ne zaman giriş yaptı görür" }),
+        ("Çırak / Usta", "bi-wrench", "#fd7e14", new[] { "QR'ı tarar, aracı anında tanır", "Servis kaydını fotoğraflarla girer", "Geçmiş kayıtları anında görür" }),
+        ("Son Müşteri (Araç Sahibi)", "bi-car-front", "#198754", new[] { "QR okutup tüm işlemleri görür", "Borç bildirimi alır", "Yağ değişim hatırlatması alır" })
+    };
+}
+
+<section class="kk-page-hero">
+    <div class="container" data-reveal>
+        <span class="kk-eyebrow">Kimin İçin</span>
+        <h1>Servisteki herkese değer</h1>
+        <p>Patrondan çırağa, yöneticiden araç sahibine — her rol kendi ekranını görür.</p>
+    </div>
+</section>
+
+<section class="kk-section pt-0">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var p in personas)
+            {
+                <div class="col-md-6" data-reveal>
+                    <div class="kk-card h-100">
+                        <div class="kk-card-icon" style="background:@(p.Item3)22;color:@p.Item3"><i class="bi @p.Item2"></i></div>
+                        <h5>@p.Item1</h5>
+                        <ul class="kk-tech-list list-unstyled mb-0">
+                            @foreach (var f in p.Item4)
+                            {
+                                <li><i class="bi bi-check-circle-fill"></i>@f</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@await Component.InvokeAsync("CtaBanner")

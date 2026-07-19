@@ -1,0 +1,49 @@
+@model Service
+@{ ViewData["Title"] = Model.Id > 0 ? "Özellik Düzenle" : "Yeni Özellik"; }
+
+<h4 class="text-white mb-4">@ViewData["Title"]</h4>
+
+<div class="kk-panel" style="max-width:760px">
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label">Başlık</label>
+                <input asp-for="Title" class="form-control" required maxlength="150" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Sıra</label>
+                <input asp-for="DisplayOrder" type="number" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label class="form-label">Kısa Açıklama</label>
+                <textarea asp-for="ShortDescription" rows="2" class="form-control" required maxlength="500"></textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Uzun Açıklama</label>
+                <textarea asp-for="LongDescription" rows="4" class="form-control"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">İkon (bootstrap-icons)</label>
+                <input asp-for="Icon" class="form-control" placeholder="bi-qr-code" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Renk</label>
+                <input asp-for="ColorHex" type="color" class="form-control form-control-color w-100" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Görsel Yolu</label>
+                <input asp-for="ImagePath" class="form-control" placeholder="/assets/img/screens/..." />
+            </div>
+            <div class="col-12 form-check ms-2">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label">Aktif</label>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a href="/Admin/Services" class="btn btn-outline-light">Vazgeç</a>
+        </div>
+    </form>
+</div>

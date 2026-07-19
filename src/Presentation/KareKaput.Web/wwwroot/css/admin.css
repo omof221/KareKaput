@@ -1,0 +1,101 @@
+﻿/* ============ KareKaput Yönetim Paneli ============ */
+:root {
+  --kk-primary: #0d6efd;
+  --kk-navy: #0F172A;
+  --kk-navy-2: #1E293B;
+  --kk-slate: #94a3b8;
+}
+
+body.kk-admin {
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  background: #0b1220;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.kk-sidebar {
+  position: fixed; inset: 0 auto 0 0; width: 250px; z-index: 1010;
+  background: var(--kk-navy);
+  border-right: 1px solid rgba(148,163,184,.12);
+  display: flex; flex-direction: column;
+  padding: 1.25rem 1rem;
+}
+.kk-sidebar-brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-size: 1.15rem; margin-bottom: 1.5rem; }
+.kk-sidebar-brand strong { color: #22D3EE; }
+.kk-sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.kk-sidebar-label { color: #475569; font-size: .7rem; text-transform: uppercase; letter-spacing: 1.5px; margin: 1rem 0 .35rem .75rem; }
+.kk-sidebar-nav a {
+  display: flex; align-items: center; gap: .7rem;
+  color: #cbd5e1; text-decoration: none; font-size: .92rem;
+  padding: .55rem .75rem; border-radius: 10px;
+  transition: background .2s, color .2s;
+}
+.kk-sidebar-nav a:hover { background: rgba(148,163,184,.08); color: #fff; }
+.kk-sidebar-nav a.is-active { background: rgba(34,211,238,.14); color: #67e8f9; }
+.kk-sidebar-footer { border-top: 1px solid rgba(148,163,184,.12); padding-top: 1rem; color: #cbd5e1; }
+
+/* Main */
+.kk-admin-main { margin-left: 250px; min-height: 100vh; }
+.kk-admin-topbar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .75rem 1.25rem; background: var(--kk-navy);
+  border-bottom: 1px solid rgba(148,163,184,.12);
+}
+.kk-admin-content { padding: 2rem; }
+
+@media (max-width: 991px) {
+  .kk-sidebar { transform: translateX(-100%); transition: transform .25s ease; }
+  .kk-sidebar.is-open { transform: none; }
+  .kk-admin-main { margin-left: 0; }
+  .kk-admin-topbar { display: flex !important; }
+}
+
+/* Kartlar & tablolar */
+.kk-panel {
+  background: var(--kk-navy-2);
+  border: 1px solid rgba(148,163,184,.12);
+  border-radius: 14px; padding: 1.5rem;
+}
+.kk-panel h5, .kk-panel h6 { color: #fff; }
+.kk-stat-card { display: flex; align-items: center; gap: 1rem; }
+.kk-stat-card .icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 1.4rem;
+}
+.kk-stat-card .value { font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1; }
+.kk-stat-card .label { color: var(--kk-slate); font-size: .85rem; }
+
+.kk-admin .table { --bs-table-bg: transparent; --bs-table-color: #e2e8f0; --bs-table-border-color: rgba(148,163,184,.15); }
+.kk-admin .table thead th { color: var(--kk-slate); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .5px; }
+.kk-admin .table-hover tbody tr:hover { --bs-table-accent-bg: rgba(148,163,184,.06); color: #fff; }
+
+.kk-admin .form-control, .kk-admin .form-select {
+  background: #0b1220; border-color: rgba(148,163,184,.25); color: #e2e8f0;
+}
+.kk-admin .form-control:focus, .kk-admin .form-select:focus {
+  background: #0b1220; color: #fff; border-color: #22D3EE;
+  box-shadow: 0 0 0 .2rem rgba(34,211,238,.18);
+}
+/* Checkbox/radio: background-color kullan (shorthand checkmark görselini silerdi) */
+.kk-admin .form-check-input {
+  background-color: #0b1220;
+  border-color: rgba(148,163,184,.45);
+}
+.kk-admin .form-check-input:checked {
+  background-color: #22D3EE;
+  border-color: #22D3EE;
+}
+.kk-admin .form-check-input:focus {
+  border-color: #22D3EE;
+  box-shadow: 0 0 0 .2rem rgba(34,211,238,.18);
+}
+.kk-admin label { color: #cbd5e1; }
+
+.kk-badge-status { font-size: .75rem; padding: .35rem .7rem; border-radius: 999px; font-weight: 600; }
+.kk-badge-status.yeni { background: rgba(34,211,238,.16); color: #67e8f9; }
+.kk-badge-status.yanitlandi { background: rgba(25,135,84,.18); color: #6ee7b7; }
+.kk-badge-status.kapatildi { background: rgba(148,163,184,.18); color: #cbd5e1; }
+
+.kk-reply-item { border-left: 3px solid #22D3EE; padding: .75rem 1rem; background: rgba(34,211,238,.06); border-radius: 0 10px 10px 0; margin-bottom: 1rem; }
+.kk-reply-item .meta { color: var(--kk-slate); font-size: .8rem; }

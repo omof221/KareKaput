@@ -1,0 +1,16 @@
+@using KareKaput.Domain.Configurations
+@model Dictionary<string, string?>
+@{ Model.TryGetValue(SiteSettingKeys.WhatsApp, out var whatsapp); }
+<section class="kk-cta-banner text-center py-5" data-reveal>
+    <div class="container py-4">
+        <h2 class="display-6 fw-bold text-white mb-3">Servisinizi dijitale taşımaya hazır mısınız?</h2>
+        <p class="text-slate mb-4">Fiyat bilgisi ve canlı demo için bize ulaşın — kurulumdan eğitime kadar yanınızdayız.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/iletisim" class="btn btn-primary btn-lg px-4">Demo Talep Et</a>
+            @if (!string.IsNullOrEmpty(whatsapp))
+            {
+                <a href="https://wa.me/@whatsapp" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-whatsapp me-2"></i>WhatsApp'tan Yaz</a>
+            }
+        </div>
+    </div>
+</section>

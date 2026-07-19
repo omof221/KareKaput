@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Yol Haritası";
+    ViewData["MetaDescription"] = "KareKaput vizyonu: AI asistan, çoklu şube, native mobil uygulama, e-fatura ve SaaS modeli.";
+    var roadmap = new[]
+    {
+        ("Q3 2026", "AI Asistan", "Servis açıklamalarından otomatik arıza kategorisi tespiti (yapay zekâ destekli)."),
+        ("Q4 2026", "Çoklu Şube", "Tek panelden birden fazla şube yönetimi ve çapraz raporlama."),
+        ("Q1 2027", "Native Mobil Uygulama", "iOS + Android; push bildirim ve çevrimdışı servis girişi."),
+        ("Q2 2027", "E-Fatura / E-Arşiv", "GİB entegrasyonu ile yasal fatura süreçleri."),
+        ("Q3 2027", "B2B SaaS Modeli", "Beyaz etiket ve multi-tenant altyapı ile abonelik modeli."),
+        ("Q4 2027", "Müşteri Sadakat Programı", "Puan, kupon ve doğum günü kampanyaları.")
+    };
+}
+
+<section class="kk-page-hero">
+    <div class="container" data-reveal>
+        <span class="kk-eyebrow">Vizyon</span>
+        <h1>Yol haritası</h1>
+        <p>KareKaput sürekli gelişiyor — önümüzdeki 18 ayın planı.</p>
+    </div>
+</section>
+
+<section class="kk-section pt-0">
+    <div class="container" style="max-width:720px">
+        <div class="kk-timeline">
+            @foreach (var r in roadmap)
+            {
+                <div class="kk-timeline-item">
+                    <span class="kk-quarter">@r.Item1</span>
+                    <h5 class="mt-1">@r.Item2</h5>
+                    <p class="text-slate mb-0">@r.Item3</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@await Component.InvokeAsync("CtaBanner")

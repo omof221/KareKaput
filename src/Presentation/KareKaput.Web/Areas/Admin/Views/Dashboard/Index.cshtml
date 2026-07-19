@@ -1,0 +1,98 @@
+@{
+    ViewData["Title"] = "Panel";
+    var recent = (List<DemoRequestListItemDto>)ViewBag.RecentRequests;
+}
+
+<h4 class="text-white mb-4">Panel</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="kk-panel kk-stat-card">
+            <div class="icon" style="background:rgba(13,110,253,.18);color:#93c5fd"><i class="bi bi-inbox"></i></div>
+            <div><div class="value">@ViewBag.NewRequests</div><div class="label">Yeni Demo Talebi</div></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kk-panel kk-stat-card">
+            <div class="icon" style="background:rgba(25,135,84,.18);color:#6ee7b7"><i class="bi bi-collection"></i></div>
+            <div><div class="value">@ViewBag.TotalRequests</div><div class="label">Toplam Talep</div></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kk-panel kk-stat-card">
+            <div class="icon" style="background:rgba(253,126,20,.18);color:#fdba74"><i class="bi bi-chat-left-text"></i></div>
+            <div><div class="value">@ViewBag.UnreadMessages</div><div class="label">Okunmamış Mesaj</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="kk-panel">
+            <h6 class="mb-3">Son Demo Talepleri</h6>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Ad</th><th>Servis</th><th>Durum</th><th>Tarih</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var r in recent)
+                        {
+                            <tr>
+                                <td>@r.FullName</td>
+                                <td>@r.ServiceName</td>
+                                <td><span class="kk-badge-status @r.Status.ToString().ToLowerInvariant()">@StatusText(r.Status)</span></td>
+                                <td class="text-nowrap">@r.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                                <td><a class="btn btn-sm btn-outline-primary" href="/Admin/DemoRequests/Detail/@r.Id">Aç</a></td>
+                            </tr>
+                        }
+                        @if (recent.Count == 0)
+                        {
+                            <tr><td colspan="5" class="text-center text-secondary py-4">Henüz talep yok.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="kk-panel">
+            <h6 class="mb-3">Aylık Talep Grafiği</h6>
+            <canvas id="requestChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+@functions {
+    static string StatusText(DemoRequestStatus s) => s switch
+    {
+        DemoRequestStatus.Yeni => "Yeni",
+        DemoRequestStatus.Yanitlandi => "Yanıtlandı",
+        _ => "Kapatıldı"
+    };
+}
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            new Chart(document.getElementById("requestChart"), {
+                type: "bar",
+                data: {
+                    labels: @Json.Serialize(ViewBag.ChartLabels),
+                    datasets: [{
+                        label: "Demo Talebi",
+                        data: @Json.Serialize(ViewBag.ChartData),
+                        backgroundColor: "rgba(13,110,253,.6)",
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: "#94a3b8" }, grid: { display: false } },
+                        y: { ticks: { color: "#94a3b8", precision: 0 }, grid: { color: "rgba(148,163,184,.1)" } }
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,69 @@
+@using KareKaput.Domain.Configurations
+@model Dictionary<string, string?>
+@{
+    ViewData["Title"] = "Site Ayarları";
+    var fields = new (string Key, string Label, string Hint)[]
+    {
+        (SiteSettingKeys.Phone, "Telefon", "+90 ..."),
+        (SiteSettingKeys.Email, "E-posta", "hello@..."),
+        (SiteSettingKeys.WhatsApp, "WhatsApp Numarası", "Uluslararası format: 90252..."),
+        (SiteSettingKeys.Address, "Adres", ""),
+        (SiteSettingKeys.AdminNotifyEmail, "Bildirim E-postası", "Demo talepleri bu adrese düşer"),
+        (SiteSettingKeys.InstagramUrl, "Instagram", "https://instagram.com/..."),
+        (SiteSettingKeys.MetaDescription, "Varsayılan Meta Açıklama", "SEO")
+    };
+}
+
+<h4 class="text-white mb-4">Site Ayarları</h4>
+
+<div class="kk-panel" style="max-width:760px">
+    <form method="post">
+        @Html.AntiForgeryToken()
+        @foreach (var f in fields)
+        {
+            Model.TryGetValue(f.Key, out var value);
+            <div class="mb-3">
+                <label class="form-label">@f.Label</label>
+                <input name="settings[@f.Key]" class="form-control" value="@value" placeholder="@f.Hint" />
+                @if (!string.IsNullOrEmpty(f.Hint))
+                {
+                    <div class="form-text text-secondary small">@f.Hint</div>
+                }
+            </div>
+        }
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </form>
+</div>
+
+@{
+    Model.TryGetValue(SiteSettingKeys.MailBrochurePath, out var brochurePath);
+    Model.TryGetValue(SiteSettingKeys.MailLogoPath, out var logoPath);
+}
+
+<div class="kk-panel mt-4" style="max-width:760px">
+    <h6 class="mb-1">Mail Eki: Tanıtım Broşürü (PDF)</h6>
+    <p class="text-secondary small">Buraya yüklediğiniz PDF, demo taleplerine cevap verirken (onay kutusu seçiliyse) mail ekine eklenir.</p>
+    @if (!string.IsNullOrEmpty(brochurePath))
+    {
+        <p class="small mb-2"><i class="bi bi-file-earmark-pdf text-danger me-1"></i>Yüklü: <a href="@brochurePath" target="_blank" class="text-info">broşürü görüntüle</a></p>
+    }
+    <form method="post" asp-action="UploadBrochure" enctype="multipart/form-data" class="d-flex gap-2 align-items-center flex-wrap">
+        @Html.AntiForgeryToken()
+        <input type="file" name="file" accept="application/pdf,.pdf" class="form-control" style="max-width:360px" required />
+        <button type="submit" class="btn btn-outline-primary btn-sm"><i class="bi bi-upload me-1"></i>Broşürü Yükle</button>
+    </form>
+</div>
+
+<div class="kk-panel mt-4" style="max-width:760px">
+    <h6 class="mb-1">Mail Logosu</h6>
+    <p class="text-secondary small">Cevap maillerinin en altında görünecek logo (png veya jpg). Müşteriye giden mailde marka görünürlüğü sağlar.</p>
+    @if (!string.IsNullOrEmpty(logoPath))
+    {
+        <p class="mb-2"><img src="@logoPath" alt="Mail logosu" style="max-height:60px;background:#fff;padding:6px;border-radius:8px" /></p>
+    }
+    <form method="post" asp-action="UploadLogo" enctype="multipart/form-data" class="d-flex gap-2 align-items-center flex-wrap">
+        @Html.AntiForgeryToken()
+        <input type="file" name="file" accept=".png,.jpg,.jpeg" class="form-control" style="max-width:360px" required />
+        <button type="submit" class="btn btn-outline-primary btn-sm"><i class="bi bi-upload me-1"></i>Logoyu Yükle</button>
+    </form>
+</div>

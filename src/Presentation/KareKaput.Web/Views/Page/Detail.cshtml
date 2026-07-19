@@ -1,0 +1,17 @@
+@model Page
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["MetaDescription"] = Model.MetaDescription;
+}
+<section class="kk-page-hero pb-3">
+    <div class="container" data-reveal>
+        <h1>@Model.Title</h1>
+    </div>
+</section>
+<section class="kk-section pt-2">
+    <div class="container">
+        <div class="kk-prose">
+            @Html.Raw(Model.Content)
+        </div>
+    </div>
+</section>
